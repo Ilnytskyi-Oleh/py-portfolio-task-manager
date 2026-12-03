@@ -1,3 +1,4 @@
+from django.contrib.auth import get_user_model
 from django.test import Client, TestCase
 from django.urls import reverse
 
@@ -23,9 +24,18 @@ class LanguageSwitchTests(TestCase):
 
         translated = self.client.get(login_url)
         self.assertEqual(translated.status_code, 200)
-        body = translated.content.decode()
-        self.assertIn("Мова", body)
-        self.assertIn('value="uk"', body)
-        self.assertIn("is-active", body)
+        self.assertContains(translated, '<h1 class="h4 mb-3">Увійти</h1>', html=True)
         self.assertIn("no-cache", translated.get("Cache-Control", ""))
         self.assertIn("Cookie", translated.get("Vary", ""))
+
+        worker = get_user_model().objects.create_user(username="anna")
+        self.client.force_login(worker)
+        dashboard = self.client.get(reverse("tasks:index"))
+        self.assertContains(dashboard, "Мова")
+        self.assertContains(
+            dashboard,
+            '<button type="submit" name="language" value="uk" '
+            'class="prefs-seg is-active" title="Українська" '
+            'aria-pressed="true">UK</button>',
+            html=True,
+        )
