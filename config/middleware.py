@@ -14,7 +14,9 @@ class LanguageAwareCacheMiddleware:
             response["Cache-Control"] = "private, no-cache"
             vary = response.get("Vary")
             if vary:
-                parts = [part.strip() for part in vary.split(",") if part.strip()]
+                parts = [
+                    part.strip() for part in vary.split(",") if part.strip()
+                ]
                 if "Cookie" not in parts:
                     parts.append("Cookie")
                 response["Vary"] = ", ".join(parts)
