@@ -15,10 +15,10 @@ A Django portfolio project for managing tasks, assignments, and deadlines across
 
 ## Run locally
 
-Requires Git, Docker with the Compose plugin, and Make. The application currently lives on the `develop` branch.
+Requires Git, Docker with the Compose plugin, and Make.
 
 ```sh
-git clone --branch develop https://github.com/Ilnytskyi-Oleh/py-portfolio-task-manager.git
+git clone https://github.com/Ilnytskyi-Oleh/py-portfolio-task-manager.git
 cd py-portfolio-task-manager
 cp .env.example .env
 make up-dev
